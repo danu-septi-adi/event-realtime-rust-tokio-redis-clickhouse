@@ -1,0 +1,20 @@
+services:
+  rust-event-processor:
+    build: { context: ., args: { SERVICE_DIR: event-processor } }
+    container_name: compastian-rust-event-processor
+    ports: ["8601:8601"]
+    environment: { RABBITMQ_URL: "amqp://compastian:compastian_dev_rmq@rabbitmq:5672", CLICKHOUSE_URL: "http://clickhouse:8123", ELASTICSEARCH_URL: "http://elasticsearch:9200" }
+    networks: [compastian_mesh]
+    restart: unless-stopped
+
+  rust-realtime-engine:
+    build: { context: ., args: { SERVICE_DIR: realtime-engine } }
+    container_name: compastian-rust-realtime-engine
+    ports: ["8602:8602"]
+    environment: { REDIS_URL: "redis://redis:6379", RABBITMQ_URL: "amqp://compastian:compastian_dev_rmq@rabbitmq:5672" }
+    networks: [compastian_mesh]
+    restart: unless-stopped
+
+networks:
+  compastian_mesh:
+    external: true
