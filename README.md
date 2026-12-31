@@ -1,5 +1,7 @@
 # Compastian Group — Event Processing & Realtime Engine (Rust + Tokio + Axum)
 
+**[English](./README.md) · [Bahasa Indonesia](./README.id.md)**
+
 ![Rust](https://img.shields.io/badge/Rust-Tokio%20%2B%20Axum-000000?logo=rust&logoColor=white)
 ![Redis](https://img.shields.io/badge/Redis-7-DC382D?logo=redis&logoColor=white)
 ![ClickHouse](https://img.shields.io/badge/ClickHouse-OLAP-FFCC01?logo=clickhouse&logoColor=black)
